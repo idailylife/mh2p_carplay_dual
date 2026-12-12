@@ -10,7 +10,7 @@
 
 ## 构建
 
-构建脚本会动态生成仅供链接的 `libscreen.so.1` stub（不依赖 `tmp/`），从 `data/tools/qnx66/screen.h` 读取头文件，并在链接后自动校验 ARM32 ELF 合约：
+构建脚本使用 [luka-dev/qnx65-armv7-toolchain](https://github.com/luka-dev/qnx65-armv7-toolchain)（固定提交 `baa45224`）的 QNX 6.5 ARMv7 sysroot（位于 `data/tools/qnx65/`）、本地 `data/tools/qnx66/screen.h` 与 Clang/LLD 18，并在构建目录中动态生成仅供链接的 `libscreen.so.1` stub（不依赖 `tmp/`），链接后通过 `pyelftools` 自动校验 ARM32 ELF 合约：
 
 ```bash
 python3 src/cluster-player/build.py

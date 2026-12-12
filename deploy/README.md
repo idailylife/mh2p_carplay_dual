@@ -26,3 +26,5 @@ bash deploy/uninstall.sh
 ```
 
 可通过环境变量覆盖 SSH 连接参数：`SSH_KEY`（默认 `~/.ssh/mh2p-dev-p2873`）、`SSH_HOST`（默认 `root@172.16.250.248`）、`SSH_PORT`（默认 `2012`）。
+
+> 持久化开机钩子依赖通过 [LawPaul/MH2p_SD_ModKit](https://github.com/LawPaul/MH2p_SD_ModKit) v2 安装的 `/mnt/ota/modkit/Mods/` 框架。

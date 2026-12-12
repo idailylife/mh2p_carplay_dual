@@ -1,0 +1,17 @@
+# Separate maintenance server; stock sshd_config and authorized_keys are untouched.
+Port 2012
+AddressFamily inet
+ListenAddress 172.16.250.248
+Protocol 2
+HostKey /etc/ssh/ssh_host_rsa_key
+# The target QNX image has no dedicated sshd privilege-separation account.
+UsePrivilegeSeparation no
+PermitRootLogin without-password
+PubkeyAuthentication yes
+AuthorizedKeysFile /mnt/app/root/.ssh/mh2p-dev/authorized_keys
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+UseDNS no
+PidFile /tmp/mh2p-dev-sshd.pid
+LogLevel VERBOSE
+Subsystem sftp /mnt/app/armle/usr/libexec/sftp-server

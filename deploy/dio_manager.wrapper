@@ -1,0 +1,10 @@
+#!/bin/sh
+# Wrapper for stock /mnt/app/eso/bin/apps/dio_manager.real
+if [ -f /mnt/ota/modkit/Mods/00P2873DualCluster/Persist/install.sh ] && [ ! -f /tmp/p2873-disable ]; then
+    touch /tmp/p2873-cap-apply 2>/dev/null
+    export LD_PRELOAD=/mnt/app/eso/bin/apps/p2873_observer.so
+    export MH2P_OBSERVE_SETUP=1
+    export MH2P_CAP_PROBE=1
+    export MH2P_OBSERVE_LOG=/dev/shmem/p2873-observer.log
+fi
+exec /mnt/app/eso/bin/apps/dio_manager.real "$@"

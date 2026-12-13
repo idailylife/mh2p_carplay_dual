@@ -1,6 +1,9 @@
-/*
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ *
  * p2873_cluster_player — Standalone QNX 6.6 / Tegra K1 NvMedia H.264 decoder
  * and QNX Screen Layer 62 renderer for Audi A8 (D5) MH2p P2873.
+ * Derived from fifthBro/mh2p-cluster (v1256, CC BY-NC-SA 4.0) /cluster_h264_shm
+ * ring buffer layout and Screen Layer "62" window registration design.
  *
  * Supports:
  *   --file <path.h264>   Play a raw Annex-B H.264 file (e.g. captured alt111.h264)

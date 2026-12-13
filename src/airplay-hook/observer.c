@@ -1,4 +1,8 @@
-/* P2873 AirPlay Stream-111 LD_PRELOAD hook for Audi A8 (D5) MH2p P2873.
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+ *
+ * P2873 AirPlay Stream-111 LD_PRELOAD hook for Audi A8 (D5) MH2p P2873.
+ * Derived from fifthBro/mh2p-cluster (v1256, CC BY-NC-SA 4.0) /info schema,
+ * SETUP stream-111 negotiation, UUIDs, listener ports, and /cluster_h264_shm IPC.
  *
  * Hooks AirPlayCopyServerInfo and AirPlayReceiverSessionSetup inside stock
  * dio_manager via host CoreFoundation/AirPlay symbols:

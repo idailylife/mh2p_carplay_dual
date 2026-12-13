@@ -17,3 +17,7 @@ python3 src/cluster-player/build.py
 ```
 
 产物位于 `src/cluster-player/build/p2873_cluster_player`（`ELF32 ARM`, soft-float EABI5, `/usr/lib/ldqnx.so.2`, `NEEDED: libscreen.so.1, libc.so.3`）。
+
+## 衍生与许可声明
+
+本模块的 `/cluster_h264_shm` 环形缓冲格式（魔数 `0x48323634`）与 Screen Layer `"62"` 窗口注册设计衍生自 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster)（`v1256`，CC BY-NC-SA 4.0），随仓库以 **[CC BY-NC-SA 4.0](../../LICENSE)** 协议发布。

@@ -41,6 +41,6 @@ PYTHONPATH=data/tools/python python3 src/airplay-hook/verify_elf.py \
   src/airplay-hook/build/libp2873_observer.so
 ```
 
-## 参考声明
+## 衍生与许可声明
 
-`/info` 能力字段结构、SETUP 111 响应追加与 `/cluster_h264_shm` 共享内存约定参考了对同代 P2873 参考实现 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster) 的静态分析（见 [docs/v1256-reference.md](../../docs/v1256-reference.md)）以及 [MHI2Q-CarPlay-AltScreen](https://github.com/yuedizhibo/MHI2Q-CarPlay-AltScreen) / [mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi) 的 CarPlay Stream 111 协商模式；本模块源码均为针对 Audi A8 D5 独立编写。
+本模块衍生自 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster)（`v1256`，CC BY-NC-SA 4.0），沿用了其 `/info` 第二屏能力字段结构与 UUID、SETUP 111 响应追加与监听端口列表（`6100/6200/7100`）以及 `/cluster_h264_shm` 共享内存约定（魔数 `0x48323634`），并结合 [MHI2Q-CarPlay-AltScreen](https://github.com/yuedizhibo/MHI2Q-CarPlay-AltScreen) / [mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi) 的 CarPlay Stream 111 协商模式，面向 Audi A8 (D5) `MH2p_AS_AUG35_P2873` 进行了源码级适配。本模块随仓库以 **[CC BY-NC-SA 4.0](../../LICENSE)** 协议发布。

@@ -254,7 +254,7 @@ A4 还包含 type 101 的 AltAudio。A8 包含先拆除 Screen 后重新建立 1
 
 离线复核使用仓库内 disassemble_arm.py，未执行车机二进制。以 Python plistlib 生成二进制样本，单项 streams 数组只含 type=111 已有 69 字节，单项 displays 只含 1536×720 尺寸已有 98 字节。长度取决于序列化器与具体字段。这些样本用于说明截断，不代表本车真实响应长度。后续接收端验证应优先读取解码后的 displays 数量与 SETUP 中的各个 type；完整 HTTP 正文不是取得这两个值的必要条件。
 
-同代 P2873 的参考实现拆解见 [v1256 参考实现](v1256-reference.md)。它给出了 `/info` 第二 display 的键与值、SETUP 响应追加 111 的位置、6100/6200 监听端口、`/cluster_h264_shm` 格式和图层 62 的 `[41,33,62]` 组合，可作为实现规格。
+本项目随后采用的 `/info` 第二 display 字段结构、SETUP 响应追加 111、监听端口（`6100/6200/7100`）、`/cluster_h264_shm` 共享内存格式及图层 `"62"` 交接设计，衍生自 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster)（`v1256`，CC BY-NC-SA 4.0）。
 
 ### 2026-12-06 实车基线
 

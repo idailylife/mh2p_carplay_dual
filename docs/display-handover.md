@@ -20,8 +20,7 @@
 
 ### 逐步验证
 
-- **上游进展。** fifthBro 的 v1256 增加了 Audi 实验支持，兼容表列出同系列 AUG35 P2873 的 Q8 和 A6 C8。A8 未列入该表。本轮校验发布 ZIP、对照三个候选 JAR 和本车既有全屏补丁，并用同名 `DisplayManager` 的 `famC` 追踪图层 62。没有运行发布包安装器，A8 的安装选择与卸载覆盖范围仍无实车证据。[v1256 发布说明](https://github.com/fifthBro/mh2p-cluster/releases/tag/v1256)
-- **渲染窗口命名。** fifthBro v1256 的 `cluster`（SHA-256 `04f9e05118f631354ab45238c284f66ee5a0fb2b372ec7a21398b67a1db0eb2a`）在五处调用 `screen_set_window_property_cv`，传入属性 20（`SCREEN_PROPERTY_ID_STRING`）、长度 2 和字符串 `"62"`。例如调用点 `0x0804a84a` 紧随窗口创建，字符串的虚拟地址为 `0x080645e0`。同一个 `62` 也出现在 `famC` 的 Java 组合请求里。
+- **上游衍生来源。** 本方案的图层 `"62"` 窗口登记与 `DisplayManager` 组合思路衍生自 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster)（`v1256`，CC BY-NC-SA 4.0；其针对同系列 Audi AUG35 P2873 使用 `SCREEN_PROPERTY_ID_STRING="62"` 命名渲染窗口，并在 `de/eso/hmiservice/display/DisplayManager` 中通过 display 4 组合接入仪表）。当时的 `v1256` 发布说明未将 A8 列入兼容表（后续上游作者说明 A8 D5 已以车型 ID `6_5` 支持），因此本轮针对 A8 原厂固件进行了实车验证与适配。
 - **原厂发现路径。** A8 固件的 DisplayManager 二进制在 Screen 事件处理器中包含读取 `SCREEN_PROPERTY_ID_STRING`、登记 displayable、订阅更新及把软件窗口加入管理器根窗口组的诊断字符串。它也包含相同 displayable ID 已注册时先注销旧窗口的分支，因此每次登记前检查 ID 是否已占用。
 - **组合路径。** `famC` 对 HMI terminal 1 请求内部 display 4 的 `[41, 33, 62]`，隐藏 33 并显示 62。它还从原厂地图层 33 同步位置，在页面切换或部分确认缺少 62 时重新请求。手动恢复方法返回 `[41, 33]`。移植到 A8 时要根据当前页面、布局和 KDK 状态恢复，并核对与本次请求对应的 session 和返回列表。
 - **实车对照。** 中控普通应用窗口进入 Screen 显示器 1 的场景后标记为 `ENOTSUP`，更新计数为零。管线 3 始终使用原厂 `LVDS1` 窗口。这解释了独立窗口提交 100 帧后无可见画面，具体是哪项合成条件触发 `ENOTSUP` 尚未确定。快照为 `screen-output-HeB5cU.txt`。

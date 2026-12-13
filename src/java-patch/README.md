@@ -20,3 +20,7 @@ python3 src/java-patch/test_patch.py
 ```
 
 产物位于 `src/java-patch/build/P2873DualCluster.jar`。
+
+## 衍生与许可声明
+
+本模块的 `de/eso/hmiservice/display/DisplayManager` 图层 `62` 显示交接思路衍生自 [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster)（`v1256`，CC BY-NC-SA 4.0），随仓库以 **[CC BY-NC-SA 4.0](../../LICENSE)** 协议发布。
